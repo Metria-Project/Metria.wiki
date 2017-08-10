@@ -122,3 +122,26 @@ This constructor is a substitute for a Clone() for the sake of clean code. Its i
 Methods
 ----------------------
 
+**Euclidean Distance From Center**
+
+```C#
+    public float EuclideanDistanceFromCenter(Point P)
+```
+This method returns the distance from the center of non-vertical line (DO NOT USE WITH VERTICAL LINES). The implementations goes like this:
+
+```C#
+    return (float)P.EuclideanDistance(_center);
+```
+____________________
+
+**Euclidean Distance From Center**
+
+```C#
+    public float EuclideanPoweredDistanceFromCenter(Point P)
+```
+This method returns the powered distance from the center of non-vertical line (DO NOT USE WITH VERTICAL LINES). The implementations goes like this:
+
+```C#
+    return (float)P.EuclideanPoweredDistance(_center);
+```
+
