@@ -145,3 +145,55 @@ This method returns the powered distance from the center of non-vertical line (D
     return (float)P.EuclideanPoweredDistance(_center);
 ```
 
+____________________
+
+
+**Intersection Center**
+
+```C#
+    public virtual Point IntersectionPoint (Line L)
+```
+This method get the intersection of two lines and return a point. Intersections on infinity or no intersection will return null. The implementation goes like this:
+
+```C#
+    if (L.Alfa == this.Alfa && L.Beta == this.Beta)
+        return null;
+    if(this.Beta.Y < 0)
+    {
+        if(L.Beta.Y < 0)
+        {
+	    return null;
+        }
+        if(_center.X<=L.Alfa.X||_center.X>=L.Beta.X)
+            return null;
+        return new Point(A.X,(float)Math.Sqrt(L.Radius*L.Radius-Math.Pow(A.X- L._center.X,2)));
+    }
+    if(L.Beta.Y == -1)
+    {
+        if (L.Center.X <= this.Alfa.X || L.Center.X >= this.Beta.X)
+            return null;
+	return new Point(L.A.X, (float)Math.Sqrt(this.Radius * this.Radius - Math.Pow(Center.X - L.Center.X, 2)));
+    }
+    if(this.EuclidianDistanceFromCenter(L.Alfa)<this.Radius != this.EuclidianDistanceFromCenter(L.Beta) < this.Radius)
+    {
+        float X = (float)((Math.Pow(this.Center.X, 2) - Math.Pow(L.Center.X, 2) - Math.Pow(this.Radius, 2) + Math.Pow(L.Radius, 2)) / (2 * (this.Center.X - L.Center.X)));
+        float Y = (float) Math.Sqrt((this._radius*this._radius)-((X-this._center.X)*(X-this._center.X)));
+        return new Point(X,Y);
+    }
+    return null;
+
+```
+
+____________________
+
+**Euclidean Distance From Center**
+
+```C#
+    public float EuclideanPoweredDistanceFromCenter(Point P)
+```
+This method returns the powered distance from the center of non-vertical line (DO NOT USE WITH VERTICAL LINES). The implementations goes like this:
+
+```C#
+    return (float)P.EuclideanPoweredDistance(_center);
+```
+
