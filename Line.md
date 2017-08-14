@@ -183,17 +183,3 @@ This method get the intersection of two lines and return a point. Intersections 
     return null;
 
 ```
-
-____________________
-
-**Euclidean Distance From Center**
-
-```C#
-    public float EuclideanPoweredDistanceFromCenter(Point P)
-```
-This method returns the powered distance from the center of non-vertical line (DO NOT USE WITH VERTICAL LINES). The implementations goes like this:
-
-```C#
-    return (float)P.EuclideanPoweredDistance(_center);
-```
-
