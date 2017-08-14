@@ -140,9 +140,9 @@ This methods cut **this** with **L** and return the ones that is on the side of 
         }
         return new Ray(P, this.A);
     }
-    if(l.Beta.X == l.Alfa.X)//l is vertical
+    if(l.Beta.X == l.Alfa.X)
     {
-        if(reference.X<l.Center.X)//Ponto de referencia esta a direita
+        if(reference.X<l.Center.X)
         {
             if(this.Beta.X<l.Center.X)
             {
@@ -156,7 +156,6 @@ This methods cut **this** with **L** and return the ones that is on the side of 
         }
         return new Ray(P, this.Beta);
     }
-    //Se chegamos aqui significa que tanto a this quanto a l são arcos
     if(l.Center.EuclidianDistance(reference)<l.Radius)
     {
         if(l.Center.EuclidianDistance(this.A) < l.Radius)
