@@ -148,7 +148,7 @@ This method returns the powered distance from the center of non-vertical line (D
 ____________________
 
 
-**Intersection Center**
+**Intersection Point**
 
 ```C#
     public virtual Point IntersectionPoint (Line L)
