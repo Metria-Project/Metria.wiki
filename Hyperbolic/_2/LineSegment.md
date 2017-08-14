@@ -144,7 +144,7 @@ This methods cut **this** with **L** and return the ones that is on the side of 
         }
         return new LineSegment(B, cutP);
     }
-    if (l.Beta.Y < 0)//l é vertical
+    if (l.Beta.Y < 0)
     {
         if (reference.X < l.Center.X)
             return new LineSegment(A, cutP);
